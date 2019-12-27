@@ -2,7 +2,7 @@ Check out the [1-SetUpYourEnviornment Branch](https://github.com/Qbz23/War3CShar
 
 ## Download Needed Software 
 - [Warcraft 3 Reforged](https://us.shop.battle.net/en-us/family/warcraft-iii) or the original Warcraft 3 - I'm not sure if you can even buy the original wc3 anymore, but you might already have it from back in the day. 
-- [Visual Studio 2019](https://visualstudio.microsoft.com/vs/) - IDE used to write/build code 
+- [Visual Studio 2019](https://visualstudio.microsoft.com/vs/) - IDE used to write/build code. I used Version 16.4.2, but just grabbing the newest version from the link should be fine. 
 - [Git](https://git-scm.com/downloads) - Used to get the libraries you'll need off the internet. Though not strictly necessary, writing code without version control is a horrible idea in my opinion and I'm only gonna explain how to do things with git. 
 
 I'm not gonna go into detail regarding using visual studio, I'm just gonna assume the reader has a basic knowledge of it. 
