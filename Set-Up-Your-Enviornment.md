@@ -35,16 +35,58 @@ We want this to open Warcraft 3 and load straight into our map. Take a look at L
 
 First, you need to tell the Launcher where to find your Warcraft3 executable.This requires setting the Warcraft3ExecutableFilePath variable, which is initially set to null. This might look something like  
 
-` private const string Warcraft3ExecutableFilePath = "C:\\Program Files (x86)\\Warcraft III Beta\\x86_64\\Warcraft III.exe"; `
+```c# 
+private const string Warcraft3ExecutableFilePath = "C:\\Program Files (x86)\\Warcraft III Beta\\x86_64\\Warcraft III.exe"; 
+```
 
 If you're using reforged, you also need to change Warcraft3CommandLineArgs. The -graphicsapi option needs to be removed and -launch needs to be added 
 
-` private const string Warcraft3CommandLineArgs = @"-nowfpause -launch "; `
+```c# 
+private const string Warcraft3CommandLineArgs = @"-nowfpause -launch "; 
+```
 
 This would also be a good time to change OutputMapName if you want to, but it's not necessary. 
 
-` private const string OutputMapName = @"War3CSharpTutorial.w3x"; `
+```c#
+private const string OutputMapName = @"War3CSharpTutorial.w3x"; 
+```
  
 If everything's working as expected, when you build and run War3Map.Template.Launcher, it should take you into warcraft 3 and load your map. At this point, you'll just see a black screen and the text "Hello World!"
 
 [Relevant Commit ](https://github.com/Qbz23/War3CSharpTutorial/commit/13ca9300cf85c148d7fc359e2a20063a1d928646)
+
+## Edit MapInfo.cs 
+
+You might notice your map is using the default name of "Just another Warcraft III map." You can change this by changing the values in MapInfo.cs You can change values like the Map Name, Description, and Author here. 
+
+[Relevant Comit](https://github.com/Qbz23/War3CSharpTutorial/commit/7e557b0daf0c94a550e636e8ec06a8dbe62b9d59)
+
+## Add Some Custom Code 
+
+Just to make sure everything's set up properly, let's try changing the message that's output when the map starts. Take a look at the other project, War3Map.Template.Source, and open up its Program.cs file. You could just change the string parameter in the DisplayTextToPlayer function, but I'd recommend writing a helper function here. This almost definitely won't be the last time you need to debug print, and I personally found typing out
+
+```c#
+DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "TextGoesHere")
+```
+
+every time was pretty annoying. So I added a helper function, DebugPrint
+
+```c# 
+internal class Helpers
+{ 
+    public static void DebugPrint(string s)
+    {
+        DisplayTextToPlayer(GetLocalPlayer(), 0, 0, s);
+    }
+}
+```
+
+Then you can replace the DisplayTextToPlayer call in in the main function and it'll look something like 
+
+```c#
+private static void Main()
+{
+    Helpers.DebugPrint("Hello War3 C#!");
+}
+```
+[Relevant Comit](https://github.com/Qbz23/War3CSharpTutorial/commit/c7a65bc839e83b228248fcadef5339f16daca3ab)
