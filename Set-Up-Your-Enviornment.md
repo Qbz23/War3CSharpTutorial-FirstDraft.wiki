@@ -1,3 +1,5 @@
+Check out the [1-SetUpYourEnviornment Branch](https://github.com/Qbz23/War3CSharpTutorial/commits/1-SetUpYourEnviornment) to see my commits associated with this section of the tutorial. 
+
 ## Download Needed Software 
 - [Warcraft 3 Reforged](https://us.shop.battle.net/en-us/family/warcraft-iii) or the original Warcraft 3 - I'm not sure if you can even buy the original wc3 anymore, but you might already have it from back in the day. 
 - [Visual Studio 2019](https://visualstudio.microsoft.com/vs/) - IDE used to write/build code 
@@ -19,7 +21,7 @@ Next, clone the template.
 
 `git clone https://github.com/Drake53/War3Map.Template.git `
 
-
+[Relevant Commit ](https://github.com/Qbz23/War3CSharpTutorial/commit/584578c00f5c75d192cf360b30145a33f2bdc153)
 
 
 
@@ -29,6 +31,20 @@ Next, clone the template.
 Open up War3Map.Template.sln with Visual Studio 2019. In the solution explorer tab, you should see two projects: War3Map.Template.Launcher and War3Map.Template.Source. Launcher is responsible for building the map and then making Warcraft 3 open it. Source is where you put the code for you map. We're gonna start by looking at launcher. Make sure Launcher is the start up project. You should be able to build/run launcher out of the box without any changes. When it runs in this initial state, it will just open up an explorer window in the artifacts subfolder, which is where the map that just got built is placed. 
 
 
-We want this to open Warcraft 3 and load straight into our map. 
-Take a look at Launcher's Program.cs file. 
+We want this to open Warcraft 3 and load straight into our map. Take a look at Launcher's Program.cs file, there are two values you need to change. 
 
+First, you need to tell the Launcher where to find your Warcraft3 executable.This requires setting the Warcraft3ExecutableFilePath variable, which is initially set to null. This might look something like  
+
+` private const string Warcraft3ExecutableFilePath = "C:\\Program Files (x86)\\Warcraft III Beta\\x86_64\\Warcraft III.exe"; `
+
+If you're using reforged, you also need to change Warcraft3CommandLineArgs. The -graphicsapi option needs to be removed and -launch needs to be added 
+
+` private const string Warcraft3CommandLineArgs = @"-nowfpause -launch "; `
+
+This would also be a good time to change OutputMapName if you want to, but it's not necessary. 
+
+` private const string OutputMapName = @"War3CSharpTutorial.w3x"; `
+ 
+If everything's working as expected, when you build and run War3Map.Template.Launcher, it should take you into warcraft 3 and load your map. At this point, you'll just see a black screen and the text "Hello World!"
+
+[Relevant Commit ](https://github.com/Qbz23/War3CSharpTutorial/commit/13ca9300cf85c148d7fc359e2a20063a1d928646)
