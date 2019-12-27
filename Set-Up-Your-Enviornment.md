@@ -59,7 +59,7 @@ If everything's working as expected, when you build and run War3Map.Template.Lau
 
 You might notice your map is using the default name of "Just another Warcraft III map." You can change this by changing the values in MapInfo.cs You can change values like the Map Name, Description, and Author here. 
 
-[Relevant Comit](https://github.com/Qbz23/War3CSharpTutorial/commit/7e557b0daf0c94a550e636e8ec06a8dbe62b9d59)
+[Relevant Commit](https://github.com/Qbz23/War3CSharpTutorial/commit/7e557b0daf0c94a550e636e8ec06a8dbe62b9d59)
 
 ## Add Some Custom Code 
 
@@ -89,4 +89,4 @@ private static void Main()
     Helpers.DebugPrint("Hello War3 C#!");
 }
 ```
-[Relevant Comit](https://github.com/Qbz23/War3CSharpTutorial/commit/c7a65bc839e83b228248fcadef5339f16daca3ab)
+[Relevant Commit](https://github.com/Qbz23/War3CSharpTutorial/commit/c7a65bc839e83b228248fcadef5339f16daca3ab)
