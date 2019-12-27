@@ -25,3 +25,10 @@ Next, clone the template.
 
 
 ## Set Values in War3Map.Template.Launcher
+
+Open up War3Map.Template.sln with Visual Studio 2019. In the solution explorer tab, you should see two projects: War3Map.Template.Launcher and War3Map.Template.Source. Launcher is responsible for building the map and then making Warcraft 3 open it. Source is where you put the code for you map. We're gonna start by looking at launcher. Make sure Launcher is the start up project. You should be able to build/run launcher out of the box without any changes. When it runs in this initial state, it will just open up an explorer window in the artifacts subfolder, which is where the map that just got built is placed. 
+
+
+We want this to open Warcraft 3 and load straight into our map. 
+Take a look at Launcher's Program.cs file. 
+
