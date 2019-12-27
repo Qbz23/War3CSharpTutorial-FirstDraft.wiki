@@ -4,6 +4,7 @@
 - Ensure Wc3 can launch your map, reforged or not 
 - Edit MapInfo.cs to change map properties 
 - Ensure your code is being run with a simple Hello World print (Debug print helper) 
+- Rename the project if you want to 
 
 2. Handcrafted Terrain and Opening an Existing Map 
 - Create map in editor, throw down some terrain 
