@@ -1,20 +1,19 @@
-1. Setting up your Environment 
-- Clone the template 
-- Update dependencies if necessary 
-- Ensure Wc3 can launch your map, reforged or not 
-- Edit MapInfo.cs to change map properties 
-- Ensure your code is being run with a simple Hello World print (Debug print helper) 
-- Rename the project if you want to 
+1. [Set Up Your Enviornment](https://github.com/Qbz23/War3CSharpTutorial/wiki/1.-Set-Up-Your-Enviornment) 
+- Download Needed Software
+- Clone the Template
+- Setup Launcher Project 
+- Change Map Properties
+- Add Come Custom Code
 
-2. Handcrafted Terrain and Opening an Existing Map 
-- Create map in editor, throw down some terrain 
-- null out the thing so the terrain data doesn't get overwritten 
+2. [Terrain](https://github.com/Qbz23/War3CSharpTutorial/wiki/2.-Terrain)
+- Programmatic Terrain
+- Supplying an Existing Map
+- Handcrafted Terrain 
 
-3. Using Custom Data 
-- Create a custom Blademaster 
-- Id Helper function (warning other order for terrain) 
-- Spawn your custom blademaster 
-- Create custom ability (Don't forget to reduce the follow through time!!!)
+3. [Custom Data](https://github.com/Qbz23/War3CSharpTutorial/wiki/3.-Custom-Data)
+- Create and Spawn a Custom Unit
+- Create and Grant a Custom Ability 
+- Add a custom
 - Grant your blademaster your custom ability 
 
 4. Code your Spell
