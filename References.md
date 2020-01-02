@@ -5,13 +5,14 @@
 - [Drake53's War3 Standard Library](https://github.com/Drake53/War3Lib)
 - [Drake53's Repo of Warcraft3's Common and Blizzard Apis](https://github.com/Drake53/War3Api)
 - [Drake53's .net implementation of Warcraft 3 Libraries](https://github.com/Drake53/War3Net)
-- [Drake53's CSharp Lua Fork](ttps://github.com/Drake53/CSharp.lua)
+- [Drake53's CSharp Lua Fork](https://github.com/Drake53/CSharp.lua)
 
 ## Jass Manual 
 
 - [Jass Manual listing all available functions (almost all will be available in c#)](http://jass.sourceforge.net/doc/api/index.shtml)
 
-## Other Warcraft 3 Tutorials 
+## Other Warcraft 3 Modding Tutorials 
 
-- [Wrymlord's Beginning JASS Tutorial](https://www.hiveworkshop.com/threads/beginning-jass-tutorial-series.30765/)
-- [ 
+- [Wrymlord's Beginning JASS Tutorial on Hive Workshop](https://www.hiveworkshop.com/threads/beginning-jass-tutorial-series.30765/)
+- [XXXconanXXX's Channel Tutorial on World Editor Tutorials](http://world-editor-tutorials.thehelper.net/cat_usersubmit.php?view=14972)
+- [Darg's Custom Icon Tutorial on World Editor Tutorials](http://world-editor-tutorials.thehelper.net/icons.php)
