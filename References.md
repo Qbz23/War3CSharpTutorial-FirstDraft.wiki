@@ -16,3 +16,4 @@
 - [Wrymlord's Beginning JASS Tutorial on Hive Workshop](https://www.hiveworkshop.com/threads/beginning-jass-tutorial-series.30765/)
 - [XXXconanXXX's Channel Tutorial on World Editor Tutorials](http://world-editor-tutorials.thehelper.net/cat_usersubmit.php?view=14972)
 - [Darg's Custom Icon Tutorial on World Editor Tutorials](http://world-editor-tutorials.thehelper.net/icons.php)
+- [SD_Ryoko's Weapons and Attachments Tutorial on World Editor Tutorials](http://world-editor-tutorials.thehelper.net/attachments.php)
