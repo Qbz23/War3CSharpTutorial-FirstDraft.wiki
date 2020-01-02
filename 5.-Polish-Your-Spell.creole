@@ -17,7 +17,7 @@ float followThroughTime = timePerUnit * groupCount;
 BlzSetAbilityRealLevelField(GetSpellAbility(), ABILITY_RLF_FOLLOW_THROUGH_TIME, 0, followThroughTime);
 ```
 
-Facing and Animation 
+## Facing and Animation 
 
 ```C#
 // But you didn't teleport exactly on top of them  
