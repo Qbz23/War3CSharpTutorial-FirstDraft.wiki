@@ -1,16 +1,8 @@
 Check out the 5-PolishYourSpell Branch [5-PolishYourSpell Branch ](https://github.com/Qbz23/War3CSharpTutorial/commits/5-PolishYourSpell) for commits associated with this part of the tutorial. 
 
-## Fix Animation 
+## Dynamic Follow-through time 
 
-Dynamic Follow-Through Time
-
-- Add a filter to group function (GetFilterUnit()?)
-
-- Move the wait after the anim but before the damage 
-
-- Add another small wait after the damage 
-
-- set follow through time of sum of attack pre-damage wait and teleport post-damage wait times max(groupSize, maxTargets) 
+Below snippet needs work. It's out of logical dependency order. If have access to boolexpr a lot of the dumb will be gone and can just post the whole thing 
 
 ```C#
 // Time to play attack animation
