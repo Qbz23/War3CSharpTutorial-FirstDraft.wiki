@@ -1,0 +1,106 @@
+Check out the 5-PolishYourSpell Branch [5-PolishYourSpell Branch ](https://github.com/Qbz23/War3CSharpTutorial/commits/5-PolishYourSpell) for commits associated with this part of the tutorial. 
+
+## Fix Animation 
+
+Dynamic Follow-Through Time
+
+- Add a filter to group function (GetFilterUnit()?)
+
+- Move the wait after the anim but before the damage 
+
+- Add another small wait after the damage 
+
+- set follow through time of sum of attack pre-damage wait and teleport post-damage wait times max(groupSize, maxTargets) 
+
+```C#
+// Time to play attack animation
+float attackTime = 0.5f;
+// Time to pause before the next teleport
+float teleportDelay = 0.1f;
+// Total time used for each unit to hit 
+float timePerUnit = attackTime + teleportDelay;
+// Total time the spell should take 
+float followThroughTime = timePerUnit * groupCount;
+// Sets the spell follow through time to the calculated value 
+BlzSetAbilityRealLevelField(GetSpellAbility(), ABILITY_RLF_FOLLOW_THROUGH_TIME, 0, followThroughTime);
+```
+
+Facing and Animation 
+
+```C#
+// But you didn't teleport exactly on top of them  
+// You got pushed out in some direction. 
+location newCasterPos = GetUnitLoc(caster);
+// Get the diference between the caster and the target 
+float deltaX = GetLocationX(targetLocation) - GetLocationX(newCasterPos);
+float deltaY = GetLocationY(targetLocation) - GetLocationY(newCasterPos);
+// Take the inverse tangent of that difference vector 
+// and convert it from radians to degrees 
+float angleInDegrees = 57.2957f  * (float)Math.Atan2(deltaY, deltaX);
+// Make the caster face the calculated angle. 
+SetUnitFacing(caster, angleInDegrees);
+// Cleanup
+RemoveLocation(newCasterPos)
+
+// Have the caster play its attack animation
+SetUnitAnimation(caster, "attack");
+
+```
+
+## Add Special Effects 
+
+Finally, we can make the spell look a little bit nicer by spawning special effects. The following code adds a blink animation at the start and end of each teleport and a shock animation to each attacked target. 
+```C#
+// model names to spawn the effects
+string blinkName = @"Abilities\Spells\NightElf\Blink\BlinkCaster.mdl";
+string shockName = @"Abilities\Spells\Items\AIlb\AIlbSpecialArt.mdl";
+
+// ...
+// Existing Loop
+// ...
+
+// Save the start location to spawn an effect there. 
+location oldCasterPos = GetUnitLoc(caster);
+// Spawn an effect where the caster starts the teleport 
+effect preBlinkEffect = AddSpecialEffectLoc(blinkName, oldCasterPos);
+// Cleanup no longer needed location 
+RemoveLocation(oldCasterPos);
+
+// Get location of target 
+location targetLocation = GetUnitLoc(currentTarget);
+// Teleport the caster to the target 
+SetUnitPositionLoc(caster, targetLocation);
+// Spawn an effect on the target
+effect postBlinkEffect = AddSpecialEffectLoc(blinkName, targetLocation);
+
+// ...
+// Facing/Animation Code
+// ...
+
+// Wait while the attack animation plays 
+TriggerSleepAction(attackTime);
+
+// Deal the Damage
+UnitDamageTarget(caster, currentTarget, damage, true, false,
+                 ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, null);
+
+// Create a shock effect on the target's chest 
+effect shockEffect = AddSpecialEffectTarget(shockName, currentTarget, "chest");
+// Increase the size of the shock effect to make it more noticeable 
+BlzSetSpecialEffectScale(shockEffect, 1.5f);
+
+// Decrement the count for hitting a target 
+count -= 1;
+
+// Wait before teleporting again
+TriggerSleepAction(teleportDelay);
+
+// Cleanup effects 
+DestroyEffect(preBlinkEffect);
+DestroyEffect(postBlinkEffect);
+DestroyEffect(shockEffect);
+```
+
+## Conclusion 
+
+Link to references. 
